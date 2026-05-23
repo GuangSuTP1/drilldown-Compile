@@ -3,7 +3,7 @@ android {
         config {
             keyAlias keypass_alias
             keyPassword keypass_pwd
-            storeFile file(keypass_file)
+        //    storeFile file(keypass_file)
             storePassword keypass_pwd
         }
     }
@@ -52,13 +52,13 @@ android {
             minifyEnabled true
             zipAlignEnabled true
             proguardFiles 'proguard-rules.pro'
-            signingConfig signingConfigs.config
+          //  signingConfig signingConfigs.config
             debuggable false
         }
         debug {
             zipAlignEnabled true
             minifyEnabled false
-            signingConfig signingConfigs.config
+          //  signingConfig signingConfigs.config
         }
     }
     compileOptions {
@@ -68,12 +68,12 @@ android {
     lintOptions {
         abortOnError true
     }
-    externalNativeBuild {
+    /*externalNativeBuild {
         cmake {
             path file('../commons/lz4-jni/CMakeLists.txt')
         }
-    }
-    ndkVersion '21.4.7075529'
+    }*/
+    //ndkVersion '21.4.7075529'
 }
 // called every time gradle gets executed, takes the native dependencies of
 // the natives configuration, and extracts them to the proper libs/ folders
@@ -124,6 +124,20 @@ task run(type: Exec) {
 
     def adb = path + "/platform-tools/adb"
     commandLine "$adb", 'shell', 'am', 'start', '-n', 'de.dakror.quarry/de.dakror.quarry.AndroidLauncher'
+}
+android {
+    buildTypes {
+        debug {
+            packagingOptions {
+                doNotStrip '**/*.so'
+            }
+        }
+        release {
+            packagingOptions {
+                doNotStrip '**/*.so'
+            }
+        }
+    }
 }
 /*
 // sets up the Android Eclipse project, using the old Ant based build.
